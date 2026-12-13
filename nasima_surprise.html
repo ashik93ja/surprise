@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Nasima</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: Georgia, "Times New Roman", serif; color: #fff;
+    background: radial-gradient(circle at top, #54213f, #170d20 68%);
+    overflow: hidden; padding: 22px;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; opacity: .65;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 42px 42px; }
+  .card {
+    width: min(100%, 430px); text-align: center; padding: 38px 25px;
+    border: 1px solid rgba(255,255,255,.23); border-radius: 28px;
+    background: rgba(255,255,255,.09); backdrop-filter: blur(12px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.35); position: relative;
+  }
+  .heart { font-size: 42px; animation: beat 1.2s infinite; display: inline-block; }
+  h1 { font-size: clamp(30px, 8vw, 42px); margin: 12px 0; color: #ffd4e5; }
+  p { font-size: 18px; line-height: 1.65; color: #f9eaf1; }
+  button {
+    margin-top: 16px; border: 0; border-radius: 999px; padding: 14px 24px;
+    background: #ffbfd8; color: #45152d; font-weight: bold; font-size: 16px;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(255,120,170,.22);
+  }
+  button:active { transform: scale(.97); }
+  #secret { display: none; margin-top: 22px; padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.2); }
+  .small { font: 13px Arial, sans-serif; opacity: .72; margin-top: 26px; }
+  .floating { position: fixed; bottom: -30px; font-size: 22px;
+    animation: rise 7s linear infinite; opacity: .8; pointer-events: none; }
+  @keyframes beat { 50% { transform: scale(1.18); } }
+  @keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="card">
+  <div class="heart">💗</div>
+  <h1>Hey, Nasimaaa!</h1>
+  <p>I made a little corner of the internet just for you.</p>
+  <p>Some conversations make an ordinary day feel a little more special. Yours does. ✨</p>
+  <button onclick="reveal()">Tap for your surprise 💌</button>
+  <section id="secret">
+    <p><strong>One little confession…</strong></p>
+    <p>I don't know what tomorrow holds, and I don't want to rush anything. I just know that talking to you makes me smile, and I'd love to keep getting to know you. ❤️</p>
+    <p>— Someone who's happy you texted again 😊</p>
+  </section>
+  <div class="small">A tiny surprise, made with a little code and a lot of thought.</div>
+</main>
+<script>
+function reveal() {
+  document.getElementById('secret').style.display = 'block';
+  document.querySelector('button').textContent = 'A smile looks good on you 💖';
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating';
+    el.textContent = ['💗','💕','✨','🌸'][i % 4];
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.animationDelay = (Math.random() * 2) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }
+}
+</script>
+</body>
+</html>
